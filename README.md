@@ -6,4 +6,4 @@
 SwiftUI, iOS 17+, bundle id com.hainan.yarnhouse。
 GitHub Actions 编译未签名 IPA，SideStore / LiveContainer 安装。
 
-<!-- rebuild -->
+<!-- rebuild 1798701992 -->
