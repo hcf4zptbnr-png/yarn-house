@@ -3,24 +3,31 @@ import SwiftUI
 struct YarnColor: Identifiable, Hashable {
     let code: String
     let name: String
-    let color: Color
+    let r: Double, g: Double, b: Double
     var id: String { code }
+    var color: Color { Color(red: r, green: g, blue: b) }
+    var light: Color { Color(red: min(1, r + (1 - r) * 0.45), green: min(1, g + (1 - g) * 0.45), blue: min(1, b + (1 - b) * 0.45)) }
+    var pale: Color { Color(red: min(1, r + (1 - r) * 0.78), green: min(1, g + (1 - g) * 0.78), blue: min(1, b + (1 - b) * 0.78)) }
+    var dark: Color { Color(red: r * 0.68, green: g * 0.68, blue: b * 0.68) }
+    var gradient: LinearGradient {
+        LinearGradient(colors: [light, color, dark], startPoint: .topLeading, endPoint: .bottomTrailing)
+    }
 }
 
 enum Palette {
     static let all: [String: YarnColor] = [
-        "R": .init(code: "R", name: "红色", color: Color(red: 0.92, green: 0.25, blue: 0.30)),
-        "O": .init(code: "O", name: "橙色", color: Color(red: 0.98, green: 0.55, blue: 0.20)),
-        "Y": .init(code: "Y", name: "黄色", color: Color(red: 0.99, green: 0.80, blue: 0.20)),
-        "G": .init(code: "G", name: "绿色", color: Color(red: 0.30, green: 0.75, blue: 0.38)),
-        "B": .init(code: "B", name: "蓝色", color: Color(red: 0.25, green: 0.55, blue: 0.95)),
-        "C": .init(code: "C", name: "青色", color: Color(red: 0.20, green: 0.85, blue: 0.85)),
-        "P": .init(code: "P", name: "粉色", color: Color(red: 0.98, green: 0.55, blue: 0.75)),
-        "W": .init(code: "W", name: "白色", color: Color(red: 0.97, green: 0.95, blue: 0.90)),
-        "D": .init(code: "D", name: "棕色", color: Color(red: 0.55, green: 0.36, blue: 0.22))
+        "R": .init(code: "R", name: "红色", r: 0.95, g: 0.30, b: 0.38),
+        "O": .init(code: "O", name: "橙色", r: 0.99, g: 0.58, b: 0.22),
+        "Y": .init(code: "Y", name: "黄色", r: 1.00, g: 0.82, b: 0.25),
+        "G": .init(code: "G", name: "绿色", r: 0.35, g: 0.80, b: 0.45),
+        "B": .init(code: "B", name: "蓝色", r: 0.30, g: 0.60, b: 0.98),
+        "C": .init(code: "C", name: "青色", r: 0.25, g: 0.88, b: 0.88),
+        "P": .init(code: "P", name: "粉色", r: 0.99, g: 0.60, b: 0.80),
+        "W": .init(code: "W", name: "白色", r: 0.98, g: 0.96, b: 0.92),
+        "D": .init(code: "D", name: "棕色", r: 0.62, g: 0.42, b: 0.28)
     ]
     static func yarn(_ code: String) -> YarnColor {
-        all[code] ?? .init(code: code, name: code, color: .gray)
+        all[code] ?? .init(code: code, name: code, r: 0.6, g: 0.6, b: 0.6)
     }
 }
 
